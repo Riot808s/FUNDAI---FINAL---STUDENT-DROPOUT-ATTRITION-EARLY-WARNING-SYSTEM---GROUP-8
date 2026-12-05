@@ -9,8 +9,3 @@ Predicts whether a student is at risk of attrition/dropout using tabular classif
 - `app/` — Gradio interactive demo (`app.py`) and saved model artifacts
 - `docs/` — Proposal, architecture diagram, ethics statement, and Appendix D PDF technical documentation
 - `README.md` — Project overview, setup, and team responsibilities
-
-## Team & Responsibilities
-- Member 1: Data pipeline, feature engineering & model training
-- Member 2: Evaluation study, hyperparameter tuning & documentation
-- Member 3: Gradio interface, intervention logic & ethics/bias audit
