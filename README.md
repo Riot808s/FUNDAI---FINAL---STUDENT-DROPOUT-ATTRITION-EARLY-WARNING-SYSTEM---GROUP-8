@@ -1,11 +1,14 @@
-# FUNDAI---FINAL---STUDENT-DROPOUT-ATTRITION-EARLY-WARNING-SYSTEM---GROUP-8
+# Student Dropout & Attrition Early Warning System (Group 8)
 
-## Project Overview
-**Topic 8: Student Dropout/Attrition Early Warning System**  
-Predicts whether a student is at risk of attrition/dropout using tabular classification (**Random Forest** / **Gradient Boosting**) on the **Open University Learning Analytics Dataset (OULAD)**, paired with an interactive **Gradio** demo that outputs an "At-Risk" probability and suggested interventions.
+An early-warning machine learning pipeline and Gradio decision-support tool built on the **Open University Learning Analytics Dataset (OULAD)** to identify at-risk students within the first 90 days of a course module.
 
 ## Repository Structure
-- `notebook/` — Master Google Colab notebook (runs top-to-bottom via *Runtime → Restart and run all*)
-- `app/` — Gradio interactive demo (`app.py`) and saved model artifacts
-- `docs/` — Proposal, architecture diagram, ethics statement, and Appendix D PDF technical documentation
-- `README.md` — Project overview, setup, and team responsibilities
+- **app/** — Gradio interactive advisor interface (`app.py`), risk tier rules (`interventions.py`), and sample profiles (`presets.py`)
+- **docs/** — Architecture (`architecture.md`), data pipeline (`data_pipeline.md`), model evaluation (`model_evaluation.md`), ethics policy (`ethics.md`), and Appendix D (`appendix_d.md`)
+- **notebook/** — Master Google Colab notebook (`Project8_Student_Dropout_EWS.ipynb`)
+- **src/** — Data loader, early-window feature engineering, model pipelines, evaluation utilities, and training CLI
+- **tests/** — Inference schema and prediction sanity checks (`test_inference.py`)
+- **requirements.txt** — Python package dependencies
+
+## Quickstart
+Run `pip install -r requirements.txt` followed by `python -m app.app` to launch the Gradio interface.
