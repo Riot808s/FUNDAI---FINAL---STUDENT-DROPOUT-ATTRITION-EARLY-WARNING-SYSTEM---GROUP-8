@@ -64,3 +64,22 @@ def build_random_forest(n_estimators: int = 200, max_depth: int = 12) -> Pipelin
             ),
         ),
     ])
+
+from sklearn.ensemble import GradientBoostingClassifier
+
+def build_gradient_boosting(
+    n_estimators: int = 150, learning_rate: float = 0.08, max_depth: int = 4
+) -> Pipeline:
+    """Create Gradient Boosting classifier pipeline."""
+    return Pipeline([
+        ("prep", build_preprocessor()),
+        (
+            "clf",
+            GradientBoostingClassifier(
+                n_estimators=n_estimators,
+                learning_rate=learning_rate,
+                max_depth=max_depth,
+                random_state=42,
+            ),
+        ),
+    ])
