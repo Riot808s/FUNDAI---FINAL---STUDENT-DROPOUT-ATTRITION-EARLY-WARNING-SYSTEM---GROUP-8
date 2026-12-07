@@ -46,3 +46,21 @@ def build_logistic_baseline() -> Pipeline:
         ("prep", build_preprocessor()),
         ("clf", LogisticRegression(max_iter=1000, class_weight="balanced", random_state=42)),
     ])
+
+from sklearn.ensemble import RandomForestClassifier
+
+def build_random_forest(n_estimators: int = 200, max_depth: int = 12) -> Pipeline:
+    """Create Random Forest classifier pipeline for tabular attrition prediction."""
+    return Pipeline([
+        ("prep", build_preprocessor()),
+        (
+            "clf",
+            RandomForestClassifier(
+                n_estimators=n_estimators,
+                max_depth=max_depth,
+                class_weight="balanced",
+                random_state=42,
+                n_jobs=-1,
+            ),
+        ),
+    ])
