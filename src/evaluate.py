@@ -29,3 +29,26 @@ def evaluate_test_set(model, X_test: pd.DataFrame, y_test: pd.Series) -> dict:
         "recall": float(recall_score(y_test, preds)),
         "report": classification_report(y_test, preds),
     }
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.metrics import confusion_matrix
+
+def save_confusion_matrix(y_true: pd.Series, y_pred: np.ndarray, output_path: str) -> None:
+    """Plot and save normalized confusion matrix heatmap."""
+    cm = confusion_matrix(y_true, y_pred)
+    plt.figure(figsize=(6, 5))
+    sns.heatmap(cm, annot=True, fmt="d", cmap="Blues", xticklabels=["Retained", "Withdrawn"], yticklabels=["Retained", "Withdrawn"])
+    plt.xlabel("Predicted Label")
+    plt.ylabel("Actual Label")
+    plt.title("Student Dropout Early Warning - Confusion Matrix")
+    plt.tight_layout()
+    plt.savefig(output_path, dpi=150)
+    plt.close()
+
+def extract_top_features(fitted_pipeline, top_n: int = 10) -> pd.DataFrame:
+    """Extract top feature importances from a fitted tree-based pipeline."""
+    feature_names = fitted_pipeline.named_steps["prep"].get_feature_names_out()
+    importances = fitted_pipeline.named_steps["clf"].feature_importances_
+    df = pd.DataFrame({"feature": feature_names, "importance": importances})
+    return df.sort_values("importance", ascending=False).head(top_n).reset_index(drop=True)
