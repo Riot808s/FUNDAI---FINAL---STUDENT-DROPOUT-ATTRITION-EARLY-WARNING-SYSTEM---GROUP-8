@@ -21,3 +21,20 @@ def aggregate_vle_features(student_vle: pd.DataFrame, max_day: int = 90) -> pd.D
     )
     agg["avg_clicks_per_day"] = (agg["total_clicks"] / agg["active_days"]).fillna(0.0)
     return agg
+
+def aggregate_assessment_features(
+    student_assessment: pd.DataFrame, assessments: pd.DataFrame, max_day: int = 90
+) -> pd.DataFrame:
+    """Compute average assessment scores and submission counts within early window."""
+    merged = student_assessment.merge(assessments, on="id_assessment", how="left")
+    early_assess = merged[merged["date_submitted"] <= max_day]
+    agg = (
+        early_assess.groupby(["code_module", "code_presentation", "id_student"])
+        .agg(
+            mean_score=("score", "mean"),
+            submissions_count=("id_assessment", "count"),
+        )
+        .reset_index()
+    )
+    agg["mean_score"] = agg["mean_score"].fillna(0.0)
+    return agg
