@@ -38,3 +38,21 @@ def aggregate_assessment_features(
     )
     agg["mean_score"] = agg["mean_score"].fillna(0.0)
     return agg
+
+from sklearn.model_selection import train_test_split
+
+def build_feature_matrix(tables: dict[str, pd.DataFrame], max_day: int = 90):
+    """Merge cleaned student tables and return stratified train/test splits."""
+    base = clean_student_info(tables["studentInfo"])
+    vle = aggregate_vle_features(tables["studentVle"], max_day=max_day)
+    assess = aggregate_assessment_features(
+        tables["studentAssessment"], tables["assessments"], max_day=max_day
+    )
+    df = base.merge(vle, on=["code_module", "code_presentation", "id_student"], how="left")
+    df = df.merge(assess, on=["code_module", "code_presentation", "id_student"], how="left")
+    df[["total_clicks", "active_days", "avg_clicks_per_day", "mean_score", "submissions_count"]] = (
+        df[["total_clicks", "active_days", "avg_clicks_per_day", "mean_score", "submissions_count"]].fillna(0)
+    )
+    X = df.drop(columns=["final_result", "is_dropout", "id_student"])
+    y = df["is_dropout"]
+    return train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
